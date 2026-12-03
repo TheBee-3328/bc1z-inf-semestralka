@@ -86,6 +86,7 @@ Pri vývoji aktuálneho kódu (po túto verziu) boli použité AI nástroje. Tot
 
 - generovanie kostry súborov / štruktúry tried z UML diagramu
 - správne spísanie licencie (`LICENSE` + licencia v README)
+- pomoc s prípravou a znením `README.md`
 - generative fill / dopĺňanie kódu (napr. Tab v editore)
 
 ---
