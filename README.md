@@ -80,7 +80,13 @@ AccountController
 
 ---
 
-## AI Usage to be disclosed
+## AI Usage
+
+Pri vývoji aktuálneho kódu (po túto verziu) boli použité AI nástroje. Toto **nie je** úplný zoznam pre budúce verzie — iba to, čo platí doteraz:
+
+- generovanie kostry súborov / štruktúry tried z UML diagramu
+- správne spísanie licencie (`LICENSE` + licencia v README)
+- generative fill / dopĺňanie kódu (napr. Tab v editore)
 
 ---
 
