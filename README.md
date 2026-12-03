@@ -58,6 +58,19 @@ AccountController
 - Účty sa ukladajú do `accounts.json`
 - `calculateBalance` = `initialBalance` + PnL uzavretých obchodov
 
+### Statistics vetva
+
+```
+DashboardController / AnalyticsController
+    └── StatisticsService
+            ├── Trade (vstup: zoznam obchodov)
+            └── DashboardStatistics (DTO výstup)
+```
+
+- počíta len `CLOSED` obchody
+- `winRate` (v %), `profitFactor`, `netProfit`
+- `calculateDashboardStatistics` - total/winning/losing, average win/loss, vyššie metriky
+
 ## Asociácie (stručne)
 
 - **Controller → Service** — UI nepracuje priamo so súbormi
@@ -66,17 +79,18 @@ AccountController
 - **Json*Repository implements *Repository** — výmena úložiska bez zmeny service
 - **Trade → Account** — cez `accountId` (kompozícia v UML)
 - **AccountService → TradeRepository** — výpočet balance / cascade delete
+- **StatisticsService → DashboardStatistics** — DTO so súhrnom štatistík
+- **DashboardController / AnalyticsController → StatisticsService** — UI štatistiky (controllery ešte skeleton)
 
 ## Zostáva (backend skeleton)
 
-- `StatisticsService`, `DrawdownService`
+- `DrawdownService`, `EquityPoint`
 - `ImportService`, `CsvParser`
-- DTO: `DashboardStatistics`, `EquityPoint`
 - UI / frontend — samostatný concern
 
 ## Verzia
 
-`0.1.0` — trade + account backend (CRUD + JSON perzistencia)
+`0.1.0` — trade + account backend (CRUD + JSON) + `StatisticsService` / `DashboardStatistics`
 
 ---
 
