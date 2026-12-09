@@ -23,9 +23,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          # Check out the actual PR source commit, not GitHub's synthetic merge ref.
-          # This avoids failures when the merge ref is temporarily unavailable.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Check out the advertised PR head ref, not GitHub's synthetic merge ref.
+          # This avoids failures when the merge ref cannot be fetched by its SHA.
+          ref: ${{ github.event.pull_request.number && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
