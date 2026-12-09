@@ -1,0 +1,136 @@
+# TheBee Trading Journal
+
+Semestrálna práca (1. ročník bakalárskeho štúdia; Zimný semester / informatika) — Trading Journal
+
+## Štruktúra projektu
+
+```
+.
+├── src/
+│   ├── Controller/             # UI vrstva (volá Service)
+│   ├── Service/                # business logika
+│   ├── Repository/             # rozhrania + JSON implementácie
+│   ├── Storage/                # práca so súbormi
+│   ├── Model/                  # entity, enumy, DTO, filtre
+│   └── Parser/                 # CSV parser pre import obchodov
+├── UML.frip2                   # UMLFri2 class diagram
+├── README.md
+├── AI_USAGE.md                 # podrobný prehľad použitia AI nástrojov
+└── LICENSE
+```
+
+## Vrstvy (zdola nahor)
+
+| Vrstva | Balík | Úloha |
+|--------|--------|--------|
+| Model | `Model` | entity (`Trade`, `Account`), enumy, DTO (`DashboardStatistics`, `EquityPoint`), filtre (`TradeFilter`) |
+| Storage | `Storage` | čítanie a zápis JSON súborov (`JsonStorage`) |
+| Parser | `Parser` | parsovanie a detekcia formátu CSV súborov (`CsvParser`) |
+| Repository | `Repository` | perzistencia dát (interface + JSON implementácie) |
+| Service | `Service` | validácia, CRUD, štatistiky, equity/drawdown, import |
+| Controller | `Controller` | riadenie pohľadov a volanie služieb |
+
+## Hotové vetvy (backend)
+
+### Trade vetva
+
+```
+TradeController
+    └── TradeService
+            ├── Trade / TradeFilter / enumy
+            └── TradeRepository (interface)
+                    └── JsonTradeRepository
+                            └── JsonStorage
+```
+
+- Obchody sa ukladajú do `trades/{accountId}.json`
+- `TradeDirection`: `LONG`, `SHORT`
+- `TradeStatus`: `OPEN`, `CLOSED`
+- `TradingSession`: `ASIAN`, `LONDON`, `NEW_YORK`, `OTHER`
+- Validácia vstupov, automatický výpočet PnL pri uzavretých obchodoch, filtrovanie cez `TradeFilter`
+
+### Account vetva
+
+```
+AccountController
+    └── AccountService
+            ├── Account
+            ├── AccountRepository (interface)
+            │       └── JsonAccountRepository
+            │               └── JsonStorage
+            └── TradeRepository   # zostatok + mazanie obchodov s účtom
+```
+
+- Účty sa ukladajú do `accounts.json`
+- `calculateBalance` = `initialBalance` + PnL uzavretých obchodov
+- Mazanie účtu zároveň zmaže všetky jeho obchody (cascade delete)
+
+### Statistics & Drawdown vetva
+
+```
+DashboardController / AnalyticsController
+    ├── StatisticsService
+    │       ├── Trade (vstup: zoznam obchodov)
+    │       └── DashboardStatistics (DTO výstup)
+    └── DrawdownService
+            ├── Trade (vstup: zoznam obchodov + počiatočný zostatok)
+            └── EquityPoint (body equity krivky)
+```
+
+- Počíta len `CLOSED` obchody
+- `StatisticsService`: `winRate` (v %), `profitFactor`, `netProfit`, `calculateDashboardStatistics` (total / winning / losing, average win / loss)
+- `DrawdownService`: `calculateEquityCurve` (chronologická equity krivka), `calculateMaxDrawdown`, `calculateCurrentDrawdown`
+- `AnalyticsController`: filtrovanie obchodov a metrík podľa časového obdobia (`filterByPeriod`)
+- `MainController`: prepínanie pohľadov a obnova dát (`showDashboard`, `showTrades`, `showAnalytics`, `showAccounts`)
+
+### Import vetva
+
+```
+ImportService
+    ├── CsvParser        # detekcia formátu + parsovanie CSV na List<Trade>
+    └── TradeService     # validácia a uloženie importovaných obchodov
+```
+
+- Podporuje oddeľovače `,`, `;`, `\t`, úvodzovky okolo hodnôt, viaceré formáty dátumov a aliasy `BUY`/`SELL`
+- `previewImport` vráti náhľad obchodov pred uložením, `validateImportData` overí všetky položky, `importTrades` priradí `accountId` a uloží obchody
+
+## Asociácie (stručne)
+
+- **MainController → pod-controllery** — prepínanie pohľadov a refresh dát
+- **Controller → Service** — UI nepracuje priamo so súbormi
+- **Service → Repository (interface)** — service nevie o JSON detailoch
+- **Json*Repository → JsonStorage** — spoločné I/O
+- **Json*Repository implements *Repository** — výmena úložiska bez zmeny service
+- **Trade → Account** — cez `accountId` (kompozícia v UML)
+- **AccountService → TradeRepository** — výpočet balance / cascade delete
+- **StatisticsService → DashboardStatistics** — DTO so súhrnom štatistík
+- **DrawdownService → EquityPoint** — body equity krivky pre výpočet drawdownu
+- **ImportService → CsvParser / TradeService** — parsovanie, validácia a uloženie importu
+
+## Zostáva
+
+- UI / frontend — samostatný concern
+
+## Verzia
+
+`0.1.0` — kompletný backend (Trade, Account, Statistics, Drawdown, CSV Import, Controllery)
+
+---
+
+## AI Usage
+
+Pri vývoji projektu boli použité AI nástroje — vrátane vybraných zložitejších modulov (napr. `CsvParser`, `DrawdownService`, `AnalyticsController`) a konkrétnych pomocných metód (napr. JSON serializácia/parsovanie bez externých knižníc). Podrobný zoznam súborov, metód a oblastí použitia AI nájdeš v [`AI_USAGE.md`](./AI_USAGE.md)
+
+---
+
+## License
+
+This project is licensed under the **MIT License** with the **Commons Clause**
+
+- Forking, modification, self-hosting, and ordinary use: allowed  
+- **Selling** the software, or paid hosting/services whose value derives substantially from this software: **not allowed**  
+- This is **not** OSI Open Source (because of the Commons Clause)
+
+Full license text: [`LICENSE`](./LICENSE)  
+MIT: <https://opensource.org/licenses/MIT>  
+Commons Clause: <https://commonsclause.com/>
