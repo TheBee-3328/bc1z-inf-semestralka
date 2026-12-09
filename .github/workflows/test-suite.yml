@@ -20,18 +20,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          # Check out the advertised PR head ref, not GitHub's synthetic merge ref.
-          # This avoids failures when the merge ref cannot be fetched by its SHA.
-          ref: ${{ github.event.pull_request.number && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
-
       - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
           java-version: "21"
           distribution: temurin
+
+      # This repository uses Git's SHA-256 object format. actions/checkout
+      # initializes a SHA-1 repository, which causes "mismatched algorithms".
+      - name: Checkout repository (SHA-256 object format)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKOUT_REF: ${{ github.event.pull_request.number && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
+        run: |
+          set -euo pipefail
+          git init --object-format=sha256 "$GITHUB_WORKSPACE"
+          cd "$GITHUB_WORKSPACE"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH_HEADER}" fetch --no-tags --no-recurse-submodules --depth=1 origin "$CHECKOUT_REF"
+          git checkout --detach FETCH_HEAD
+          echo "Checked out commit $(git rev-parse HEAD)"
+          echo "Git object format: $(git rev-parse --show-object-format)"
 
       - name: Check for application sources
         id: source-check
