@@ -121,7 +121,7 @@ public class RegressionTest
             Files.writeString(file, data, StandardCharsets.UTF_8);
 
             CsvParser parser = new CsvParser();
-            TestRunner.assertEquals("STANDARD_CSV_SEMICOLON",
+            TestRunner.assertEquals("CSV_SEMICOLON",
                     parser.detectFormat(file.toFile()), "Semicolon format");
 
             List<Trade> trades = parser.parse(file.toFile());
