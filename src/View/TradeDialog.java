@@ -70,9 +70,6 @@ public class TradeDialog extends JDialog
         this.existingTrade = existingTrade;
         this.currency = currency != null ? currency : "USD";
 
-        setSize(560, 700);
-        setMinimumSize(new Dimension(520, 560));
-        setLocationRelativeTo(owner);
         setResizable(true);
 
         JPanel root = new JPanel(new BorderLayout(0, 14));
@@ -151,11 +148,7 @@ public class TradeDialog extends JDialog
         gbc.fill = GridBagConstraints.BOTH;
         form.add(noteScroll, gbc);
 
-        JScrollPane formScroll = new JScrollPane(form);
-        formScroll.setBorder(BorderFactory.createEmptyBorder());
-        formScroll.getViewport().setBackground(Theme.BG_SURFACE);
-        formScroll.getVerticalScrollBar().setUnitIncrement(16);
-        root.add(formScroll, BorderLayout.CENTER);
+        root.add(form, BorderLayout.CENTER);
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         actions.setBackground(Theme.BG_APP);
@@ -177,6 +170,13 @@ public class TradeDialog extends JDialog
 
         setContentPane(root);
         getRootPane().setDefaultButton(saveBtn);
+        pack();
+        Dimension packed = getSize();
+        int width = Math.max(packed.width, 560);
+        int height = packed.height + 10;
+        setSize(width, height);
+        setMinimumSize(new Dimension(width, height));
+        setLocationRelativeTo(owner);
     }
 
     private void addRow(JPanel panel, GridBagConstraints gbc, int row, String labelText, Component field)
