@@ -7,6 +7,7 @@ import Model.Trade;
 import Service.AccountService;
 
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -14,6 +15,7 @@ import javax.swing.JTable;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -37,6 +39,7 @@ public class DashboardPanel extends JPanel
     private final AccountService accountService;
 
     private final JLabel accountInfoLabel;
+    private final JPanel noAccountBanner;
     private final StatCard netProfitCard;
     private final StatCard balanceCard;
     private final StatCard winRateCard;
@@ -49,7 +52,9 @@ public class DashboardPanel extends JPanel
     private final EquityChartPanel equityChart;
     private final TradeTableModel recentModel;
 
-    public DashboardPanel(DashboardController dashboardController, AccountService accountService)
+    public DashboardPanel(DashboardController dashboardController,
+                          AccountService accountService,
+                          Runnable onCreateAccount)
     {
         this.dashboardController = dashboardController;
         this.accountService = accountService;
@@ -58,13 +63,37 @@ public class DashboardPanel extends JPanel
         setBackground(Theme.BG_APP);
         setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
 
-        // Hlavička
+        // Hlavička + banner pre prázdny stav (bez účtu)
+        JPanel topArea = new JPanel(new BorderLayout(0, 12));
+        topArea.setBackground(Theme.BG_APP);
+
         JPanel header = new JPanel(new BorderLayout(0, 4));
         header.setBackground(Theme.BG_APP);
         header.add(Theme.createTitleLabel("Dashboard"), BorderLayout.NORTH);
         accountInfoLabel = Theme.createMutedLabel("Nie je vybraný žiadny účet");
         header.add(accountInfoLabel, BorderLayout.SOUTH);
-        add(header, BorderLayout.NORTH);
+        topArea.add(header, BorderLayout.NORTH);
+
+        noAccountBanner = new JPanel(new BorderLayout(12, 0));
+        noAccountBanner.setBackground(Theme.BG_SURFACE);
+        noAccountBanner.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Theme.ACCENT, 1),
+                BorderFactory.createEmptyBorder(12, 16, 12, 16)
+        ));
+        JLabel bannerText = new JLabel("Zatiaľ nemáte vytvorený žiadny obchodný účet. Vytvorte si prvý účet pre sledovanie obchodov.");
+        bannerText.setFont(Theme.FONT_BODY);
+        bannerText.setForeground(Theme.TEXT_PRIMARY);
+        JButton createFirstBtn = Theme.createPrimaryButton("+ Vytvoriť prvý účet");
+        createFirstBtn.addActionListener(e -> onCreateAccount.run());
+        JPanel bannerActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        bannerActions.setBackground(Theme.BG_SURFACE);
+        bannerActions.add(createFirstBtn);
+        noAccountBanner.add(bannerText, BorderLayout.CENTER);
+        noAccountBanner.add(bannerActions, BorderLayout.EAST);
+        noAccountBanner.setVisible(false);
+        topArea.add(noAccountBanner, BorderLayout.SOUTH);
+
+        add(topArea, BorderLayout.NORTH);
 
         // Stred: KPI karty + Equity krivka + Posledné obchody
         JPanel center = new JPanel(new BorderLayout(0, 16));
@@ -129,6 +158,7 @@ public class DashboardPanel extends JPanel
     {
         if (activeAccount == null)
         {
+            noAccountBanner.setVisible(true);
             accountInfoLabel.setText("Vytvorte alebo vyberte obchodný účet v sekcii Účty.");
             netProfitCard.setValue("-", Theme.TEXT_SECONDARY);
             balanceCard.setValue("-", Theme.TEXT_SECONDARY);
@@ -146,6 +176,7 @@ public class DashboardPanel extends JPanel
             return;
         }
 
+        noAccountBanner.setVisible(false);
         String currency = activeAccount.getCurrency() != null ? activeAccount.getCurrency() : "USD";
         DashboardStatistics stats = dashboardController.getStatistics();
         BigDecimal currentBalance = accountService.calculateBalance(activeAccount.getId());

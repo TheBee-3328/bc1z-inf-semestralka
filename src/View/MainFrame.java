@@ -117,7 +117,7 @@ public class MainFrame extends JFrame
         contentPanel = new JPanel(cardLayout);
         contentPanel.setBackground(Theme.BG_APP);
 
-        dashboardPanel = new DashboardPanel(dashboardController, accountService);
+        dashboardPanel = new DashboardPanel(dashboardController, accountService, this::openCreateAccount);
         tradesPanel = new TradesPanel(tradeController, tradeService, importService, this::refreshAll);
         analyticsPanel = new AnalyticsPanel(analyticsController);
         accountsPanel = new AccountsPanel(
@@ -181,7 +181,14 @@ public class MainFrame extends JFrame
         top.add(accountCombo);
         top.add(Box.createVerticalStrut(6));
         top.add(sidebarBalanceLabel);
-        top.add(Box.createVerticalStrut(24));
+        top.add(Box.createVerticalStrut(10));
+
+        JButton newAccountBtn = Theme.createPrimaryButton("+ Nový účet");
+        newAccountBtn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
+        newAccountBtn.setAlignmentX(Component.LEFT_ALIGNMENT);
+        newAccountBtn.addActionListener(e -> openCreateAccount());
+        top.add(newAccountBtn);
+        top.add(Box.createVerticalStrut(22));
 
         // Navigácia
         JLabel navHeading = new JLabel("NAVIGÁCIA");
@@ -251,6 +258,11 @@ public class MainFrame extends JFrame
                 btn.setBorder(BorderFactory.createEmptyBorder(8, 15, 8, 12));
             }
         }
+    }
+
+    private void openCreateAccount()
+    {
+        accountsPanel.openCreateAccountDialog();
     }
 
     private void switchView(String viewKey)

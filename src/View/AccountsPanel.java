@@ -64,18 +64,25 @@ public class AccountsPanel extends JPanel
         setBackground(Theme.BG_APP);
         setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
 
-        // Hlavička + akcie
-        JPanel headerRow = new JPanel(new BorderLayout());
-        headerRow.setBackground(Theme.BG_APP);
+        // Hlavička + akčná lišta na vlastnom riadku (aby sa tlačidlá nikdy neořezali)
+        JPanel headerArea = new JPanel(new BorderLayout(0, 12));
+        headerArea.setBackground(Theme.BG_APP);
 
         JPanel titleBox = new JPanel(new BorderLayout(0, 4));
         titleBox.setBackground(Theme.BG_APP);
         titleBox.add(Theme.createTitleLabel("Obchodné účty"), BorderLayout.NORTH);
         titleBox.add(Theme.createMutedLabel("Správa účtov, zostatkov a prepínanie aktívneho účtu"), BorderLayout.SOUTH);
-        headerRow.add(titleBox, BorderLayout.WEST);
+        headerArea.add(titleBox, BorderLayout.NORTH);
 
-        JPanel actionBar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        actionBar.setBackground(Theme.BG_APP);
+        JPanel actionBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 6));
+        actionBar.setBackground(Theme.BG_SURFACE);
+        actionBar.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Theme.BORDER, 1),
+                BorderFactory.createEmptyBorder(6, 10, 6, 10)
+        ));
+
+        JButton addBtn = Theme.createPrimaryButton("+ Nový účet");
+        addBtn.addActionListener(e -> openCreateAccountDialog());
 
         JButton activateBtn = Theme.createSecondaryButton("Vybrať ako aktívny");
         activateBtn.addActionListener(e -> onActivateSelected());
@@ -83,15 +90,12 @@ public class AccountsPanel extends JPanel
         JButton deleteBtn = Theme.createDangerButton("Zmazať účet");
         deleteBtn.addActionListener(e -> onDeleteSelected());
 
-        JButton addBtn = Theme.createPrimaryButton("+ Nový účet");
-        addBtn.addActionListener(e -> onCreateAccount());
-
+        actionBar.add(addBtn);
         actionBar.add(activateBtn);
         actionBar.add(deleteBtn);
-        actionBar.add(addBtn);
-        headerRow.add(actionBar, BorderLayout.EAST);
+        headerArea.add(actionBar, BorderLayout.SOUTH);
 
-        add(headerRow, BorderLayout.NORTH);
+        add(headerArea, BorderLayout.NORTH);
 
         // Tabuľka účtov
         tableModel = new AccountTableModel();
@@ -153,7 +157,7 @@ public class AccountsPanel extends JPanel
         return (Frame) SwingUtilities.getWindowAncestor(this);
     }
 
-    private void onCreateAccount()
+    public void openCreateAccountDialog()
     {
         AccountDialog dialog = new AccountDialog(getOwnerFrame());
         dialog.setVisible(true);
