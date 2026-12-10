@@ -29,3 +29,4 @@ Nasledujúce súbory boli napísané primárne manuálne, avšak vybrané zloži
 - **Licencia:** pomoc so správnym spísaním a formuláciou licencie (`LICENSE` a sekcia License v `README.md`)
 - **Dokumentácia:** pomoc s prípravou, štruktúrou a znením `README.md` a tohto dokumentu (`AI_USAGE.md`)
 - **Dopĺňanie kódu v editore:** priebežné generative fill / autocomplete návrhy (napr. Tab v editore)
+- **Automatizované Git commity:** časť commitov (vrátane pushov a tagovania vydania) bola automaticky vykonaná AI agentom priamo pri úprave súborov označených úrovňou `AI:W` (frontend, dokumentácia, `.gitignore`) pod dohľadom autora
