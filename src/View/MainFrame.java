@@ -209,7 +209,7 @@ public class MainFrame extends JFrame
         JPanel footer = new JPanel(new BorderLayout());
         footer.setBackground(Theme.BG_SIDEBAR);
         footer.setBorder(BorderFactory.createEmptyBorder(12, 18, 16, 18));
-        JLabel versionLabel = new JLabel("v0.2.0  •  Swing UI");
+        JLabel versionLabel = new JLabel("v1.0.0  •  Swing UI");
         versionLabel.setFont(Theme.FONT_SMALL);
         versionLabel.setForeground(Theme.TEXT_MUTED);
         footer.add(versionLabel, BorderLayout.WEST);

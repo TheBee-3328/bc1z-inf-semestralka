@@ -10,12 +10,15 @@ Semestrálna práca (1. ročník bakalárskeho štúdia; Zimný semester / infor
 ```
 .
 ├── src/
-│   ├── Controller/             # UI vrstva (volá Service)
+│   ├── Main.java               # vstupný bod aplikácie
+│   ├── View/                   # desktopové GUI (Java Swing)
+│   ├── Controller/             # riadenie pohľadov (volá Service)
 │   ├── Service/                # business logika
 │   ├── Repository/             # rozhrania + JSON implementácie
 │   ├── Storage/                # práca so súbormi
 │   ├── Model/                  # entity, enumy, DTO, filtre
 │   └── Parser/                 # CSV parser pre import obchodov
+├── test/                       # regresné testy a test runner
 ├── UML.frip2                   # UMLFri2 class diagram
 ├── README.md
 ├── AI_USAGE.md                 # podrobný prehľad použitia AI nástrojov
@@ -32,6 +35,7 @@ Semestrálna práca (1. ročník bakalárskeho štúdia; Zimný semester / infor
 | Repository | `Repository` | perzistencia dát (interface + JSON implementácie) |
 | Service | `Service` | validácia, CRUD, štatistiky, equity/drawdown, import |
 | Controller | `Controller` | riadenie pohľadov a volanie služieb |
+| View | `View` | Java Swing desktopové GUI (`MainFrame`, Dashboard, Obchody, Analytika, Účty, dialógy, equity graf) |
 
 ## Hotové vetvy (backend)
 
@@ -110,13 +114,18 @@ ImportService
 - **DrawdownService → EquityPoint** — body equity krivky pre výpočet drawdownu
 - **ImportService → CsvParser / TradeService** — parsovanie, validácia a uloženie importu
 
-## Zostáva
+## Spustenie (JDK 21, bez externých závislostí)
 
-- UI / frontend — samostatný concern
+```bash
+mkdir -p out
+javac -encoding UTF-8 -d out $(find src -name "*.java")
+java -cp out Main
+```
 
-## Verzia
+## Verzie
 
-`0.1.0` — kompletný backend (Trade, Account, Statistics, Drawdown, CSV Import, Controllery)
+- **`1.0.0`** — kompletná aplikácia: backend + Java Swing desktopové GUI (Dashboard s KPI kartami a interaktívnou equity krivkou, správa obchodov s filtrovaním a poznámkami, Analytika podľa obdobia a session/smeru, správa účtov, CSV import s náhľadom a validáciou)
+- **`0.1.0`** — kompletný backend (Trade, Account, Statistics, Drawdown, CSV Import, Controllery)
 
 ---
 
