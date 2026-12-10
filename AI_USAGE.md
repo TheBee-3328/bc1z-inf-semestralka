@@ -10,6 +10,7 @@ Tento dokument eviduje podrobné použitie AI nástrojov pri vývoji tohto proje
 | [`src/Parser/CsvParser.java`](./src/Parser/CsvParser.java) | Implementácia triedy | Kompletná implementácia CSV parsera — detekcia oddeľovača (`,`, `;`, `\t`), normalizácia hlavičiek, rozdelenie riadkov, parsovanie čísel a viacerých formátov dátumov, aliasy `BUY`/`SELL` a mapovanie na objekty `Trade` |
 | [`src/Service/DrawdownService.java`](./src/Service/DrawdownService.java) | Implementácia triedy | Implementácia výpočtu chronologickej equity krivky (`calculateEquityCurve` vrátane zoradenia uzavretých obchodov), maximálneho drawdownu (`calculateMaxDrawdown`) a aktuálneho drawdownu (`calculateCurrentDrawdown`) |
 | [`src/Controller/AnalyticsController.java`](./src/Controller/AnalyticsController.java) | Implementácia triedy | Implementácia filtrovania obchodov podľa časového intervalu (`filterByPeriod`, `filterByDateRange`) a prepočtu analytických metrík (`refreshAnalytics`) |
+| [`src/Main.java`](./src/Main.java) & [`src/View/`](./src/View/) | Implementácia frontendu | Kompletné desktopové GUI v Java Swing (`MainFrame`, `DashboardPanel`, `TradesPanel`, `AnalyticsPanel`, `AccountsPanel`, `EquityChartPanel`, `StatCard`, `TradeTableModel`, `TradeDialog`, `AccountDialog`, `ImportCsvDialog`, `Theme`) |
 
 ## Konkrétne metódy a časti kódu vypracované s pomocou AI
 
