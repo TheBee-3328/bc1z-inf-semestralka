@@ -19,6 +19,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import java.awt.BorderLayout;
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Frame;
 import java.awt.GridBagConstraints;
@@ -69,9 +70,10 @@ public class TradeDialog extends JDialog
         this.existingTrade = existingTrade;
         this.currency = currency != null ? currency : "USD";
 
-        setSize(520, 590);
+        setSize(560, 700);
+        setMinimumSize(new Dimension(520, 560));
         setLocationRelativeTo(owner);
-        setResizable(false);
+        setResizable(true);
 
         JPanel root = new JPanel(new BorderLayout(0, 14));
         root.setBackground(Theme.BG_APP);
@@ -104,7 +106,7 @@ public class TradeDialog extends JDialog
         openTimeField = Theme.createTextField(16);
         closeTimeField = Theme.createTextField(16);
 
-        noteArea = new JTextArea(3, 18);
+        noteArea = new JTextArea(4, 20);
         noteArea.setFont(Theme.FONT_BODY);
         noteArea.setBackground(Theme.BG_INPUT);
         noteArea.setForeground(Theme.TEXT_PRIMARY);
@@ -113,6 +115,9 @@ public class TradeDialog extends JDialog
         noteArea.setWrapStyleWord(true);
         noteArea.setBorder(BorderFactory.createEmptyBorder(6, 8, 6, 8));
         JScrollPane noteScroll = Theme.createStyledScrollPane(noteArea);
+        noteScroll.setBorder(BorderFactory.createLineBorder(Theme.BORDER_LIGHT, 1));
+        noteScroll.setPreferredSize(new Dimension(260, 96));
+        noteScroll.setMinimumSize(new Dimension(200, 80));
 
         pnlPreviewLabel = new JLabel("-");
         pnlPreviewLabel.setFont(Theme.FONT_BODY_BOLD);
@@ -146,7 +151,11 @@ public class TradeDialog extends JDialog
         gbc.fill = GridBagConstraints.BOTH;
         form.add(noteScroll, gbc);
 
-        root.add(form, BorderLayout.CENTER);
+        JScrollPane formScroll = new JScrollPane(form);
+        formScroll.setBorder(BorderFactory.createEmptyBorder());
+        formScroll.getViewport().setBackground(Theme.BG_SURFACE);
+        formScroll.getVerticalScrollBar().setUnitIncrement(16);
+        root.add(formScroll, BorderLayout.CENTER);
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         actions.setBackground(Theme.BG_APP);

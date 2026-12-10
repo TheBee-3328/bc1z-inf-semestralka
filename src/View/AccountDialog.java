@@ -11,6 +11,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Frame;
 import java.awt.GridBagConstraints;
@@ -40,9 +41,10 @@ public class AccountDialog extends JDialog
     public AccountDialog(Frame owner)
     {
         super(owner, "Nový obchodný účet", true);
-        setSize(420, 310);
+        setSize(440, 330);
+        setMinimumSize(new Dimension(400, 300));
         setLocationRelativeTo(owner);
-        setResizable(false);
+        setResizable(true);
 
         JPanel root = new JPanel(new BorderLayout(0, 16));
         root.setBackground(Theme.BG_APP);
