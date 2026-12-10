@@ -1,0 +1,75 @@
+import Controller.AccountController;
+import Controller.AnalyticsController;
+import Controller.DashboardController;
+import Controller.MainController;
+import Controller.TradeController;
+import Parser.CsvParser;
+import Repository.AccountRepository;
+import Repository.JsonAccountRepository;
+import Repository.JsonTradeRepository;
+import Repository.TradeRepository;
+import Service.AccountService;
+import Service.DrawdownService;
+import Service.ImportService;
+import Service.StatisticsService;
+import Service.TradeService;
+import Storage.JsonStorage;
+import View.MainFrame;
+import View.Theme;
+
+import javax.swing.SwingUtilities;
+import java.nio.file.Path;
+
+/**
+ * Vstupný bod aplikácie TheBee Trading Journal
+ *
+ * @author Michael Chobot
+ * @website chobotdev.eu
+ * @version 0.2.0
+ */
+public class Main
+{
+    private static final String DATA_DIR = "data";
+
+    public static void main(String[] args)
+    {
+        Theme.applyGlobalDefaults();
+
+        JsonStorage storage = new JsonStorage(Path.of(DATA_DIR));
+        AccountRepository accountRepository = new JsonAccountRepository(storage);
+        TradeRepository tradeRepository = new JsonTradeRepository(storage);
+
+        AccountService accountService = new AccountService(accountRepository, tradeRepository);
+        TradeService tradeService = new TradeService(tradeRepository);
+        StatisticsService statisticsService = new StatisticsService();
+        DrawdownService drawdownService = new DrawdownService();
+        CsvParser csvParser = new CsvParser();
+        ImportService importService = new ImportService(csvParser, tradeService);
+
+        AccountController accountController = new AccountController(accountService);
+        TradeController tradeController = new TradeController(tradeService);
+        DashboardController dashboardController = new DashboardController(drawdownService, statisticsService);
+        AnalyticsController analyticsController = new AnalyticsController(statisticsService, drawdownService);
+        MainController mainController = new MainController(
+                dashboardController,
+                tradeController,
+                analyticsController,
+                accountController
+        );
+
+        SwingUtilities.invokeLater(() ->
+        {
+            MainFrame frame = new MainFrame(
+                    mainController,
+                    accountController,
+                    tradeController,
+                    dashboardController,
+                    analyticsController,
+                    accountService,
+                    tradeService,
+                    importService
+            );
+            frame.setVisible(true);
+        });
+    }
+}
