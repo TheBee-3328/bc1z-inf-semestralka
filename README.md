@@ -1,7 +1,8 @@
 # TheBee Trading Journal
 
-[![AI:R READ](https://img.shields.io/badge/AI-READ-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
-[![AI:W WRITE](https://img.shields.io/badge/AI-WRITE-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
+<a href="https://0rwx.com"><picture><source srcset="https://raw.githubusercontent.com/NamtaoProductions/0rwx.com/main/static/AI-R-dark.svg" media="(prefers-color-scheme: dark)"><img src="https://raw.githubusercontent.com/NamtaoProductions/0rwx.com/main/static/AI-R-light.svg" alt="AI:R" height="28"></picture></a>
+&nbsp;
+<a href="https://0rwx.com"><picture><source srcset="https://raw.githubusercontent.com/NamtaoProductions/0rwx.com/main/static/AI-W-dark.svg" media="(prefers-color-scheme: dark)"><img src="https://raw.githubusercontent.com/NamtaoProductions/0rwx.com/main/static/AI-W-light.svg" alt="AI:W" height="28"></picture></a>
 
 Semestrálna práca (1. ročník bakalárskeho štúdia; Zimný semester / informatika) — Trading Journal
 
@@ -133,10 +134,10 @@ java -cp out Main
 
 Pri vývoji projektu boli použité AI nástroje v rozsahu úrovní **R (READ)** a **W (WRITE)** podľa štandardu [0rwx.com](https://0rwx.com):
 
-| Badge | Úroveň | Význam | Kde bolo použité v projekte |
-|-------|--------|--------|-----------------------------|
-| [![AI:R READ](https://img.shields.io/badge/AI-READ-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com) | **R — READ** (*AI Inspired / „I make“*) | AI má prístup iba na čítanie — slúži ako konzultácia, návrh riešení, kontrola alebo inšpirácia, výsledný kód je písaný a upravovaný manuálne | Hlavná časť backend logiky (entity v `Model`, služby, repozitáre, controllery), návrh architektúry, konzultácie a dokumentácia |
-| [![AI:W WRITE](https://img.shields.io/badge/AI-WRITE-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com) | **W — WRITE** (*AI Collaboration / „I fix“*) | AI priamo generuje alebo upravuje časti kódu, ktoré sú následne prečítané, skontrolované a doladené autorom | Automaticky generované a AI-asistované moduly: Swing frontend (`src/View/`, `src/Main.java`), `CsvParser`, `DrawdownService`, `AnalyticsController`, pomocné JSON metódy, kostra tried z UML, `.gitignore` a automatické dopĺňanie v editore |
+| Označenie | Úroveň | Význam | Kde bolo použité v projekte |
+|-----------|--------|--------|-----------------------------|
+| <a href="https://0rwx.com"><picture><source srcset="https://raw.githubusercontent.com/NamtaoProductions/0rwx.com/main/static/AI-R-dark.svg" media="(prefers-color-scheme: dark)"><img src="https://raw.githubusercontent.com/NamtaoProductions/0rwx.com/main/static/AI-R-light.svg" alt="AI:R" height="28"></picture></a> | **R — READ** (*AI Inspired / „I make“*) | AI má prístup iba na čítanie — slúži ako konzultácia, návrh riešení, kontrola alebo inšpirácia, výsledný kód je písaný a upravovaný manuálne | Hlavná časť backend logiky (entity v `Model`, služby, repozitáre, controllery), návrh architektúry, konzultácie a dokumentácia |
+| <a href="https://0rwx.com"><picture><source srcset="https://raw.githubusercontent.com/NamtaoProductions/0rwx.com/main/static/AI-W-dark.svg" media="(prefers-color-scheme: dark)"><img src="https://raw.githubusercontent.com/NamtaoProductions/0rwx.com/main/static/AI-W-light.svg" alt="AI:W" height="28"></picture></a> | **W — WRITE** (*AI Collaboration / „I fix“*) | AI priamo generuje alebo upravuje časti kódu, ktoré sú následne prečítané, skontrolované a doladené autorom | Automaticky generované a AI-asistované moduly: Swing frontend (`src/View/`, `src/Main.java`), `CsvParser`, `DrawdownService`, `AnalyticsController`, pomocné JSON metódy, kostra tried z UML, `.gitignore` a automatické dopĺňanie v editore |
 
 Podrobný zoznam súborov, metód a oblastí použitia AI nájdeš v [`AI_USAGE.md`](./AI_USAGE.md). Časť Git commitov pri úprave súborov úrovne **AI:W** bola automatizovaná AI agentom pod dohľadom autora.
 
