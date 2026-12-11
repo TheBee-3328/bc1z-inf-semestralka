@@ -31,6 +31,7 @@ import java.util.Locale;
 
 /**
  * Centrálna vizuálna téma a pomocné metódy pre Swing komponenty
+ * Zdroj (AI:W): celá trieda a jej metódy vygenerované pomocou AI (Google Antigravity / Gemini, podrobnosti v AI_USAGE.md)
  *
  * @author Michael Chobot
  * @website chobotdev.eu

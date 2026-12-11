@@ -52,6 +52,7 @@ public class StatisticsService
     /**
      * Vypočíta profit factor (súčet ziskov / súčet strát)
      * Ak sú len ziskové obchody bez strát, vráti null
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param trades zoznam obchodov
      * @return profit factor alebo null
@@ -105,6 +106,7 @@ public class StatisticsService
 
     /**
      * Poskladá kompletné štatistiky pre zobrazenie na dashboarde
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param trades zoznam obchodov
      * @return DTO so štatistikami

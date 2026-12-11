@@ -16,6 +16,7 @@ import java.util.List;
 
 /**
  * Tabuľkový model pre zobrazenie zoznamu obchodov vrátane farebných rendererov
+ * Zdroj (AI:W): celá trieda a jej metódy vygenerované pomocou AI (Google Antigravity / Gemini, podrobnosti v AI_USAGE.md)
  *
  * @author Michael Chobot
  * @website chobotdev.eu

@@ -1,4 +1,5 @@
 @echo off
+REM Zdroj (AI:W): vygenerované pomocou AI (Google Antigravity / Gemini, podrobnosti v AI_USAGE.md)
 setlocal
 cd /d "%~dp0"
 

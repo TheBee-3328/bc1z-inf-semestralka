@@ -20,6 +20,7 @@ import java.util.Map;
 
 /**
  * Parser CSV súborov s obchodmi
+ * Zdroj (AI:W): celá trieda a jej metódy vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
  *
  * @author Michael Chobot
  * @website chobotdev.eu
@@ -36,6 +37,7 @@ public class CsvParser
 
     /**
      * Načíta CSV súbor a rozparsuje riadky na objekty Trade
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param file CSV súbor na načítanie
      * @return zoznam načítaných obchodov
@@ -70,6 +72,7 @@ public class CsvParser
 
     /**
      * Zistí formát CSV súboru podľa oddeľovača v prvom riadku
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param file CSV súbor
      * @return názov formátu (CSV_COMMA, CSV_SEMICOLON, CSV_TAB alebo EMPTY)

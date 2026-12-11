@@ -33,6 +33,7 @@ import java.util.UUID;
 
 /**
  * Modálny dialóg pre pridanie alebo úpravu obchodu s náhľadom PnL
+ * Zdroj (AI:W): celá trieda a jej metódy vygenerované pomocou AI (Google Antigravity / Gemini, podrobnosti v AI_USAGE.md)
  *
  * @author Michael Chobot
  * @website chobotdev.eu

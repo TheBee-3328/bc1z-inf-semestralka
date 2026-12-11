@@ -31,6 +31,7 @@ import java.util.List;
 
 /**
  * Pohľad analytiky s filtrovaním podľa časového obdobia, equity krivkou a rozpadom výkonnosti
+ * Zdroj (AI:W): celá trieda a jej metódy vygenerované pomocou AI (Google Antigravity / Gemini, podrobnosti v AI_USAGE.md)
  *
  * @author Michael Chobot
  * @website chobotdev.eu

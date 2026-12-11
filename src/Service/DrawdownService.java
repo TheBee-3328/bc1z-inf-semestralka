@@ -14,6 +14,7 @@ import java.util.List;
 
 /**
  * Výpočet equity krivky a drawdownu
+ * Zdroj (AI:W): celá trieda a jej metódy vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
  *
  * @author Michael Chobot
  * @website chobotdev.eu
@@ -27,6 +28,7 @@ public class DrawdownService
 
     /**
      * Vypočíta chronologickú equity krivku z uzavretých obchodov
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param trades zoznam obchodov
      * @param initialBalance počiatočný zostatok účtu
@@ -91,6 +93,7 @@ public class DrawdownService
 
     /**
      * Nájde maximálny drawdown (najväčší pokles z vrcholu) v equity krivke
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param points body equity krivky
      * @return maximálny drawdown
@@ -125,6 +128,7 @@ public class DrawdownService
 
     /**
      * Vypočíta aktuálny drawdown oproti doterajšiemu maximu
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param points body equity krivky
      * @return aktuálny drawdown

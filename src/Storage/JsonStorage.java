@@ -108,6 +108,7 @@ public class JsonStorage
 
     /**
      * Pridá jedno JSON pole vo formáte "kluc": "hodnota" do StringBuildera
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param sb cieľový StringBuilder
      * @param key názov poľa
@@ -141,6 +142,7 @@ public class JsonStorage
 
     /**
      * Rozdelí JSON pole objektov na zoznam jednotlivých objektov {...}
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param json celý obsah JSON súboru
      * @return zoznam JSON objektov ako text
@@ -190,6 +192,7 @@ public class JsonStorage
 
     /**
      * Vytiahne hodnotu jedného poľa z JSON objektu
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param object text JSON objektu
      * @param field názov hľadaného poľa

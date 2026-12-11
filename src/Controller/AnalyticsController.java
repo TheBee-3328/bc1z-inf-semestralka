@@ -13,6 +13,7 @@ import java.util.List;
 
 /**
  * Controller pre pohľad analytiky
+ * Zdroj (AI:W): celá trieda a jej metódy vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
  *
  * @author Michael Chobot
  * @website chobotdev.eu
@@ -52,6 +53,7 @@ public class AnalyticsController
 
     /**
      * Znova vyfiltruje obchody podľa nastaveného obdobia a prepočíta analytiku
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      */
     public void refreshAnalytics()
     {
@@ -64,6 +66,7 @@ public class AnalyticsController
 
     /**
      * Nastaví časové obdobie a aktualizuje štatistiky
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
      *
      * @param from začiatok obdobia (môže byť null)
      * @param to koniec obdobia (môže byť null)

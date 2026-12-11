@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Zdroj (AI:W): vygenerované pomocou AI (Google Antigravity / Gemini, podrobnosti v AI_USAGE.md)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

@@ -21,6 +21,7 @@ import java.math.BigDecimal;
 
 /**
  * Modálny dialóg pre vytvorenie nového obchodného účtu
+ * Zdroj (AI:W): celá trieda a jej metódy vygenerované pomocou AI (Google Antigravity / Gemini, podrobnosti v AI_USAGE.md)
  *
  * @author Michael Chobot
  * @website chobotdev.eu

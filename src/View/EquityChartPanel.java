@@ -21,6 +21,7 @@ import java.util.List;
 
 /**
  * Vlastný Java2D graf pre vykreslenie equity krivky s interaktívnym tooltipom
+ * Zdroj (AI:W): celá trieda a jej metódy vygenerované pomocou AI (Google Antigravity / Gemini, podrobnosti v AI_USAGE.md)
  *
  * @author Michael Chobot
  * @website chobotdev.eu

@@ -205,6 +205,10 @@ public class JsonTradeRepository implements TradeRepository
         return ids;
     }
 
+    /**
+     * Serializuje zoznam obchodov do JSON formátu
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
+     */
     private String toJson(List<Trade> trades)
     {
         StringBuilder sb = new StringBuilder();
@@ -238,6 +242,10 @@ public class JsonTradeRepository implements TradeRepository
         return sb.toString();
     }
 
+    /**
+     * Načíta zoznam obchodov z JSON textu
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
+     */
     private List<Trade> parseTrades(String json, UUID defaultAccountId)
     {
         List<Trade> trades = new ArrayList<>();

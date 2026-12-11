@@ -136,6 +136,10 @@ public class JsonAccountRepository implements AccountRepository
         }
     }
 
+    /**
+     * Serializuje zoznam účtov do JSON formátu
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
+     */
     private String toJson(List<Account> accounts)
     {
         StringBuilder sb = new StringBuilder();
@@ -161,6 +165,10 @@ public class JsonAccountRepository implements AccountRepository
         return sb.toString();
     }
 
+    /**
+     * Načíta zoznam účtov z JSON textu
+     * Zdroj (AI:W): vygenerované s pomocou AI (podrobnosti v AI_USAGE.md)
+     */
     private List<Account> parseAccounts(String json)
     {
         List<Account> accounts = new ArrayList<>();
