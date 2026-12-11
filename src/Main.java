@@ -25,13 +25,26 @@ import java.nio.file.Path;
  *
  * @author Michael Chobot
  * @website chobotdev.eu
- * @version 0.2.0
+ * @version 1.0.0
  */
 public class Main
 {
     private static final String DATA_DIR = "data";
 
+    /**
+     * Umožňuje spustiť aplikáciu aj cez "new Main()" v BlueJ
+     */
+    public Main()
+    {
+        launch();
+    }
+
     public static void main(String[] args)
+    {
+        launch();
+    }
+
+    public static void launch()
     {
         Theme.applyGlobalDefaults();
 
