@@ -2,6 +2,12 @@
 
 Tento dokument eviduje podrobné použitie AI nástrojov pri vývoji tohto projektu. Zoznam je priebežne aktualizovaný podľa postupu vývoja
 
+## Použité AI nástroje
+
+- **Zed editor** — priebežné Tab auto-completions (dopĺňanie kódu v editore)
+- **Cursor (v Zed)** a **Antigravity (v Zed)** — generovanie a úprava kódu (`AI:W`)
+- **ChatGPT** — konzultácie, návrh riešení a diskusia nad architektúrou (`AI:R`)
+
 ## Súbory vytvorené alebo upravené s pomocou AI
 
 | Súbor | Typ použitia | Detail |
